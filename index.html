@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popsee - Page Framework v2</title>
+<style>
+  :root{
+    --bg:#0d0d0f; --panel:#171719; --line:#2a2a2e;
+    --text:#ece8e1; --muted:#9a938a; --accent:#d8a24f;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#050506;color:var(--text);
+    font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .page{width:1440px;margin:0 auto;background:var(--bg);}
+
+  /* sticky bar */
+  .sticky{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 56px;background:rgba(13,13,15,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:.5px;}
+  .sticky .claim{font-size:13px;color:var(--muted);}
+  .cta{display:flex;gap:10px;align-items:center;}
+  .cta input{width:220px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);font-size:13px;outline:none;}
+  .cta button{padding:10px 18px;border:none;border-radius:8px;background:var(--accent);
+    color:#1a1206;font-weight:600;font-size:13px;cursor:pointer;}
+
+  section{padding:96px 56px;border-bottom:1px solid var(--line);}
+  .tag{display:inline-block;font-size:11px;letter-spacing:1.5px;color:var(--accent);
+    border:1px solid var(--accent);border-radius:999px;padding:4px 12px;margin-bottom:20px;text-transform:uppercase;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:56px;line-height:1.15;font-weight:400;max-width:760px;}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:42px;line-height:1.2;font-weight:400;max-width:640px;}
+  .sub{margin-top:18px;font-size:17px;line-height:1.7;color:var(--muted);max-width:640px;}
+  .note{margin-top:14px;font-size:12px;color:#6c665e;letter-spacing:.3px;}
+
+  .media{background:var(--panel);border:1px dashed #3a3a3f;border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;color:#6c665e;font-size:13px;
+    letter-spacing:1px;text-align:center;overflow:hidden;position:relative;}
+  .media img,.media video{width:100%;height:100%;object-fit:cover;display:block;}
+  .media .ph{position:absolute;inset:auto;padding:8px 14px;background:rgba(0,0,0,.55);
+    border-radius:8px;color:#cfc9c0;font-size:12px;}
+
+  /* hero */
+  .hero{padding-top:72px;text-align:center;}
+  .hero h1{margin:0 auto;}
+  .hero .sub{margin-left:auto;margin-right:auto;}
+  .hero .media{aspect-ratio:16/9;margin-top:48px;}
+
+  /* S2 */
+  .s2-main{aspect-ratio:16/9;margin-top:48px;}
+  .s2-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px;}
+  .s2-grid .media{aspect-ratio:4/3;}
+  .s2-grid .work .name{margin-top:10px;font-size:14px;text-align:center;}
+
+  /* S3 */
+  .showcase{margin-top:56px;}
+  .showcase-stage{position:relative;aspect-ratio:16/9;}
+  .showcase-stage .frame{position:absolute;inset:0;opacity:0;transform:scale(.98);
+    transition:opacity .45s ease,transform .45s ease;pointer-events:none;}
+  .showcase-stage .frame.active{opacity:1;transform:scale(1);pointer-events:auto;}
+  .showcase-tabs{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+  .showcase-tabs button{padding:10px 20px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-size:14px;cursor:pointer;transition:all .25s;}
+  .showcase-tabs button.active{border-color:var(--accent);color:var(--accent);}
+  .showcase-caption{text-align:center;margin-top:14px;font-size:13px;color:var(--muted);}
+  .s3-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;}
+  .s3-grid .work .media{aspect-ratio:4/3;}
+  .work .name{margin-top:12px;font-family:Georgia,serif;font-size:16px;}
+  .work .carrier{font-size:12px;color:var(--muted);margin-top:4px;}
+  .s3-split{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+    padding-top:48px;border-top:1px solid var(--line);}
+  .s3-split .media{aspect-ratio:16/9;}
+
+  /* S5 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+  .step .num{font-family:Georgia,serif;font-size:28px;color:var(--accent);}
+  .step .t{font-size:16px;margin-top:8px;font-weight:600;}
+  .step .d{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;}
+  .s5-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
+  .s5-grid .media{height:300px;}
+
+  /* S6 */
+  .s6-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;}
+  .s6-wrap .media{height:480px;}
+  .benefits{margin-top:28px;display:grid;gap:14px;}
+  .benefits li{list-style:none;font-size:15px;line-height:1.5;color:var(--text);}
+  .benefits li::before{content:"—";color:var(--accent);margin-right:10px;}
+  .specs{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .spec{background:var(--panel);padding:16px 20px;}
+  .spec .k{font-size:11px;letter-spacing:1px;color:var(--accent);text-transform:uppercase;margin-bottom:6px;}
+  .spec .v{font-size:14px;color:var(--text);line-height:1.5;}
+  .box{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);}
+  .box .t{font-size:13px;letter-spacing:1px;color:var(--accent);margin-bottom:10px;text-transform:uppercase;}
+  .box .d{font-size:14px;color:var(--muted);line-height:1.8;}
+  .faq{margin-top:24px;font-size:13px;color:var(--muted);}
+  .faq b{color:var(--text);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Sticky Bar -->
+  <div class="sticky">
+    <div class="brand">Popsee</div>
+    <div class="claim">The first 3D spatial mapping projector. Be first to know.</div>
+    <div class="cta">
+      <input type="email" placeholder="Your email">
+      <button>Reserve Early Access</button>
+    </div>
+  </div>
+
+  <!-- S1 Hero -->
+  <section class="hero">
+    <span class="tag">S1 · Hero</span>
+    <h1>Your home becomes a canvas.</h1>
+    <p class="sub">The Popsee 3D spatial mapping projector, living art, one touch.</p>
+    <div class="media">
+      <video src="assets/s1-hero.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </section>
+
+  <!-- S2 Celebrations -->
+  <section>
+    <span class="tag">S2 · Celebrations</span>
+    <h2>Every celebration, in a new light.</h2>
+    <p class="sub">Popsee's 3D mapping projector, one tap, and your walls become the occasion.</p>
+    <div class="media s2-main">
+      <img src="assets/s2-birthday.jpg" alt="birthday">
+    </div>
+    <div class="s2-grid">
+      <div class="work">
+        <div class="media"><img src="assets/s2-newyear.jpg" alt="new year"></div>
+        <div class="name">New Year</div>
+      </div>
+      <div class="work">
+        <div class="media"><img src="assets/s2-valentine.jpg" alt="valentine"></div>
+        <div class="name">Valentine's Day</div>
+      </div>
+      <div class="work">
+        <div class="media"><img src="assets/s2-halloween.jpg" alt="halloween"></div>
+        <div class="name">Halloween</div>
+      </div>
+      <div class="work">
+        <div class="media"><img src="assets/s2-christmas.jpg" alt="christmas"></div>
+        <div class="name">Christmas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 Gallery -->
+  <section>
+    <span class="tag">S3 · Gallery</span>
+    <h2>A gallery that lives in your home.</h2>
+    <p class="sub">Curated scenes for your fireplace, furniture and quiet corners.</p>
+    <div class="s3-split">
+      <div>
+        <h2>Forest, surrounded.</h2>
+        <p class="sub">Slow light for early mornings. Read, stretch, meditate, or simply breathe.</p>
+      </div>
+      <div class="media"><img src="assets/s3-yoga.jpg" alt="yoga"></div>
+    </div>
+    <div class="s3-grid">
+      <div class="work">
+        <div class="media"><video src="assets/s3-drawn.mp4" autoplay muted loop playsinline></video></div>
+        <div class="name">Drawn to Life</div>
+        <div class="carrier">Ink sketches come alive on vases and side tables</div>
+      </div>
+      <div class="work">
+        <div class="media"><video src="assets/s3-decor.mp4" autoplay muted loop playsinline></video></div>
+        <div class="name">Decor on Anything</div>
+        <div class="carrier">Instant decor for fireplaces, cabinets and pet houses</div>
+      </div>
+      <div class="work">
+        <div class="media"><video src="assets/s3-mario.mp4" autoplay muted loop playsinline></video></div>
+        <div class="name">Falling Light</div>
+        <div class="carrier">Framed art with falling objects, real physics</div>
+      </div>
+      <div class="work">
+        <div class="media"><img src="assets/s3-vase.jpg" alt="vase"></div>
+        <div class="name">Blooming Vase</div>
+        <div class="carrier">Amber blossoms wrapping a ceramic vase</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 Interaction -->
+  <section>
+    <span class="tag">S4 · Interaction</span>
+    <h2>Your walls want to play.</h2>
+    <p class="sub">Touch, wave, or simply walk in. The scenes notice you, the stories react, and an ordinary evening turns into a game the whole family can join.</p>
+    <div class="showcase">
+      <div class="showcase-stage" id="s4stage">
+        <div class="frame media active"><img src="assets/s4-portal.jpg" alt="portal"></div>
+        <div class="frame media"><img src="assets/s4-painting.jpg" alt="painting"></div>
+        <div class="frame media"><img src="assets/s4-kids.jpg" alt="kids"></div>
+        <div class="frame media"><img src="assets/s4-pet.jpg" alt="pet"></div>
+      </div>
+      <div class="showcase-tabs" id="s4tabs">
+        <button class="active" data-i="0" data-c="Wave a wand, open a spinning portal on your wall">Magic Portal</button>
+        <button data-i="1" data-c="Step closer, and the painting comes alive">Living Masterpieces</button>
+        <button data-i="2" data-c="Interactive games and bedtime stories for kids">Family Play</button>
+        <button data-i="3" data-c="Playful light that hides and runs for your pets">Pet Companion</button>
+      </div>
+      <div class="showcase-caption" id="s4caption">Wave a wand, open a spinning portal on your wall</div>
+    </div>
+  </section>
+
+  <!-- S5 Creation -->
+  <section>
+    <span class="tag">S5 · Create</span>
+    <h2>Three steps. Endless scenes.</h2>
+    <p class="sub">Scan, create, project. A rich library, plus AI to make your own.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div class="t">Scan</div>
+        <div class="d">It scans your space and objects in seconds.</div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="t">Create</div>
+        <div class="d">Pick from a rich library of scenes, or let AI craft yours from a photo and a few words.</div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="t">Project</div>
+        <div class="d">One tap, and your walls and objects come alive.</div>
+      </div>
+    </div>
+    <div class="s5-grid">
+      <div class="media"><span class="ph">Process video<br>Coming soon</span></div>
+      <div class="media"><span class="ph">AI editing still<br>Coming soon</span></div>
+    </div>
+  </section>
+
+  <!-- S6 Product -->
+  <section>
+    <span class="tag">S6 · Product</span>
+    <div class="s6-wrap">
+      <div>
+        <h2>Meet Popsee.</h2>
+        <p class="sub">Small on your shelf, big in your memory. Be the artist of every birthday, every holiday, every ordinary evening worth keeping.</p>
+        <ul class="benefits">
+          <li>Cinema-grade laser color for your walls</li>
+          <li>Whisper quiet, under 28 dB in eco mode</li>
+          <li>One device covers up to 10 m² of decor</li>
+          <li>Base scene collections included</li>
+        </ul>
+        <div class="specs">
+          <div class="spec"><div class="k">Optics</div><div class="v">RGB triple laser DLP · 1080p XPR · BT.2020 110%</div></div>
+          <div class="spec"><div class="k">Brightness</div><div class="v">700 lm standard · up to 1000 lm high</div></div>
+          <div class="spec"><div class="k">Range</div><div class="v">0.8-5 m mapping distance · up to ~10 m²</div></div>
+          <div class="spec"><div class="k">Control</div><div class="v">4.3" touchscreen · App · Wi-Fi 6 · HDMI in</div></div>
+          <div class="spec"><div class="k">Size</div><div class="v">Under 3 kg · bookshelf friendly</div></div>
+          <div class="spec"><div class="k">Noise</div><div class="v">As low as 28 dBA in eco mode</div></div>
+        </div>
+        <div class="box">
+          <div class="t">In the box</div>
+          <div class="d">Device · 100W adapter · 3m cable · Stand · Quick guide</div>
+        </div>
+        <p class="faq"><b>FAQ:</b> coverage · multi-device · privacy · content pricing</p>
+      </div>
+      <div class="media"></div>
+    </div>
+  </section>
+
+</div>
+<script>
+(function(){
+  var stage = document.getElementById('s4stage');
+  var tabs = document.getElementById('s4tabs');
+  var caption = document.getElementById('s4caption');
+  if(!stage || !tabs) return;
+  var frames = stage.querySelectorAll('.frame');
+  var buttons = tabs.querySelectorAll('button');
+  function show(i){
+    frames.forEach(function(f, idx){
+      f.classList.toggle('active', idx === i);
+      var v = f.querySelector('video');
+      if(v){ if(idx === i){ v.play().catch(function(){}); } else { v.pause(); } }
+    });
+    buttons.forEach(function(b, idx){ b.classList.toggle('active', idx === i); });
+    caption.textContent = buttons[i].getAttribute('data-c');
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ show(parseInt(b.getAttribute('data-i'), 10)); });
+  });
+})();
+</script>
+</body>
+</html>
